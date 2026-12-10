@@ -1,1 +1,40 @@
-# BMT209 Proje Ödevi Dosyaları
+# Ev Aletleri ve Beyaz Eşya Mağaza Yönetim Sistemi
+
+* BMT209 dersi kapsamında geliştirilmiş, nesne yönelimli programlama (OOP), dosya işlemleri ve çoklu iş parçacığı (multithreading) destekli konsol tabanlı stok, satış ve mağaza yönetim uygulamasıdır.
+
+---
+
+## Özellikler
+
+Uygulama, mağaza operasyonlarını uçtan uca yönetebilmek için 14 temel modül sunar:
+
+* **Ürün Yönetimi:** Buzdolabı, Çamaşır Makinesi ve Televizyon kategorilerinde yeni ürün ekleme, teknik detay ve kurulum bilgisi görüntüleme.
+* **Listeleme ve Sıralama:** Tüm ürünleri farklı kriterlere göre sıralı şekilde listeleme.
+* **Stok ve Mal Kabul:** Mevcut ürünlerin stoklarını artırma ve kritik stok seviyesinin altına düşen ürünleri raporlama.
+* **Satış ve Müşteri İşlemleri:** Satış gerçekleştirme, otomatik stok düşümü, müşteri kaydı tutma ve geçmiş satışları görüntüleme.
+* **Fiyat ve Kampanya Yönetimi:** Ürün liste fiyatlarını güncelleme, belirli ürünlere indirim uygulama, indirimdeki ürünleri listeleme ve indirimi kaldırma.
+* **Raporlama:** Kategori matrisi ve genel depo özet raporu oluşturma.
+* **Eş Zamanlı Kasa Simülasyonu (*Multithreading*):** Aynı anda birden fazla kasanın satış yapmasını simüle ederek eşzamanlılık (*concurrency*) ve veri tutarlılığını test etme.
+* **Kalıcı Veri Depolama:** Verileri manuel olarak veya çıkış sırasında otomatik olarak dosyaya kaydetme ve sistem başlangıcında geri yükleme.
+
+---
+
+## Kullanılan Teknolojiler ve Kavramlar 🛠️
+
+* **Programlama Dili:** *Java*
+* **Mimari & Kavramlar:**
+  * Nesne Yönelimli Programlama (Kalıtım, Polimorfizm, Kapsülleme)
+  * Dosya Okuma / Yazma (File I/O)
+  * Çoklu İş Parçacığı (*Multithreading* / *Thread Synchronization*)
+  * Koleksiyon Yapıları ve Algoritmik Sıralama
+
+---
+
+---
+
+## Planlanan Geliştirmeler (Roadmap) 🗺️
+
+* [x] Temel stok, satış, indirim ve raporlama modülleri
+* [x] Çoklu iş parçacığı (Multithreading) ile eş zamanlı kasa simülasyonu
+* [ ] **JSON Veri Entegrasyonu:** `.txt` dosyaları üzerinden çalışan mevcut kayıt sisteminin yapılandırılmış `.json` formatına taşınması
+* [ ] **Gelişmiş Raporlama:** Satış geçmişi ve stok raporlarının `.json` formatında dışa aktarılabilmesi
