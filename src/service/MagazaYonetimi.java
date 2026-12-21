@@ -1,6 +1,7 @@
 package service;
 
 import java.io.IOException;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -120,12 +121,34 @@ public class MagazaYonetimi {
 
         }
 
-        return sonuclar;
+        return Depo.benzersizUrunleriGetir(sonuclar);
 
     }
 
     public List<Urun> tumUrunler() {
         return new ArrayList<>(urunHaritasi.values());
+    }
+
+    public void urunGuncelle(Urun urun) {
+
+        if (urunHaritasi.replace(urun.getUrunKodu(), urun) == null) {
+            throw new GecersizVeriException("Guncellenecek urun bulunamadi: " + urun.getUrunKodu());
+        }
+
+    }
+
+    public boolean urunSil(String urunKodu) {
+
+        Urun urun = urunBul(urunKodu);
+
+        if (urun == null) {
+            return false;
+        }
+
+        urunHaritasi.remove(urun.getUrunKodu());
+        anaDepo.urunSil(urun);
+        return true;
+
     }
 
     public void stokArtir(String urunKodu, int miktar) {
@@ -185,6 +208,23 @@ public class MagazaYonetimi {
         }
 
         return kritikListe;
+
+    }
+
+    public List<Satis> sonYediGundekiSatislariGetir() {
+
+        LocalDateTime simdi = LocalDateTime.now();
+        LocalDateTime baslangic = simdi.minusDays(7);
+        List<Satis> sonSatislar = new ArrayList<>();
+
+        for (Satis satis : satisGecmisi) {
+            if (!satis.getSatisTarihi().isBefore(baslangic)
+                    && !satis.getSatisTarihi().isAfter(simdi)) {
+                sonSatislar.add(satis);
+            }
+        }
+
+        return sonSatislar;
 
     }
 

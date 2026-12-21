@@ -18,6 +18,7 @@ import model.Urun;
 import service.MagazaYonetimi;
 import service.MagazaYonetimi.EsZamanliSatisGorevi;
 import service.MagazaYonetimi.OtomatikYedeklemeThread;
+import service.Raporlanabilir;
 import util.Depo;
 import util.RaporYardimcisi;
 
@@ -59,6 +60,7 @@ public class Main {
                     case 12: genelRaporVeMatris(); break;
                     case 13: esZamanliSatisSimulasyonu(); break;
                     case 14: verileriDosyayaKaydet(); break;
+                    case 15: urunSilMenusu(); break;
                     case 0:
                         System.out.println("\033[33mCikis yapiliyor, veriler otomatik yedekleniyor...\033[0m");
 
@@ -70,7 +72,7 @@ public class Main {
                         devamEt = false;
                         break;
                     default:
-                        System.out.println("\033[31mGecersiz secim! Lutfen 0-14 arasi bir rakam giriniz.\033[0m");
+                        System.out.println("\033[31mGecersiz secim! Lutfen 0-15 arasi bir rakam giriniz.\033[0m");
                         break;
                     
                 }
@@ -114,6 +116,7 @@ public class Main {
         System.out.println("\033[36m12. Kategori Matrisi ve Depo Ozet Raporu\033[0m");
         System.out.println("\033[36m13. Es Zamanli Kasa Satis Simulasyonu (Multithreading Testi)\033[0m");
         System.out.println("\033[36m14. Verileri Manuel Olarak Dosyaya Kaydet\033[0m");
+        System.out.println("\033[36m15. Urun Sil\033[0m");
         System.out.println("\033[33m0.  Kaydet ve Cikis Yap\033[0m");
         RaporYardimcisi.cizgiCiz(65);
 
@@ -285,8 +288,17 @@ public class Main {
 
         System.out.println("\033[33m\n--- KRITIK STOK RAPORU (Stok <= " + Urun.KRITIK_STOK_SINIRI + ") ---\033[0m");
 
-        List kritik = yonetim.kritikStokUrunleriGetir();
-        Depo.listeyiYazdir(kritik);
+        List<Urun> kritik = yonetim.kritikStokUrunleriGetir();
+
+        if (kritik.isEmpty()) {
+            Depo.listeyiYazdir(kritik);
+            return;
+        }
+
+        for (Urun urun : kritik) {
+            Raporlanabilir rapor = urun;
+            System.out.println("\033[36m  -> " + rapor.kisaOzetGetir() + "\033[0m");
+        }
     }
 
     // 7. Satis Gecmisi
@@ -299,13 +311,13 @@ public class Main {
             return;
         }
 
-        System.out.println("\033[34mSiralama: [1] Tarihe Gore (TreeSet Dogal) | [2] Tutara Gore Azalan (Comparator)\033[0m");
+        System.out.println("\033[34mSiralama: [1] Tarihe Gore | [2] Tutara Gore Azalan | [3] Son 7 Gun\033[0m");
         
         int secim = intOku("Secim: ");
 
         if (secim == 2) {
 
-            List siraliListe = new ArrayList<>(yonetim.getSatisGecmisi());
+            List<Satis> siraliListe = new ArrayList<>(yonetim.getSatisGecmisi());
 
             siraliListe.sort(RaporYardimcisi.satisTutariAzalanComparator());
 
@@ -313,6 +325,12 @@ public class Main {
 
         }
         
+        else if (secim == 3) {
+
+            Depo.listeyiYazdir(yonetim.sonYediGundekiSatislariGetir());
+
+        }
+
         else {
 
             for (Satis s : yonetim.getSatisGecmisi()) {
@@ -338,8 +356,21 @@ public class Main {
         double yeniFiyat = doubleOku("Yeni Liste Fiyati (TL): ");
 
         u.setListeFiyati(yeniFiyat);
+        yonetim.urunGuncelle(u);
 
         System.out.println("\033[32mFiyat guncellendi -> " + u + "\033[0m");
+
+    }
+
+    private static void urunSilMenusu() {
+
+        String kod = metinOku("\nSilinecek urun kodu: ");
+
+        if (yonetim.urunSil(kod)) {
+            System.out.println("\033[32mUrun silindi: " + kod + "\033[0m");
+        } else {
+            System.out.println("\033[31mUrun bulunamadi: " + kod + "\033[0m");
+        }
 
     }
 
@@ -366,7 +397,7 @@ public class Main {
 
         System.out.println("\033[35m\n--- INDIRIMDEKI URUNLER ---\033[0m");
 
-        List indirimliler = yonetim.indirimliUrunleriGetir();
+        List<Urun> indirimliler = yonetim.indirimliUrunleriGetir();
 
         Depo.listeyiYazdir(indirimliler);
     }
@@ -443,6 +474,9 @@ public class Main {
         
         catch (IOException e) {
             System.out.println("\033[31mDosya kaydetme hatasi: " + e.getMessage() + "\033[0m");
+        }
+        finally {
+            System.out.println("\033[34mKaydetme denemesi tamamlandi.\033[0m");
         }
 
     }

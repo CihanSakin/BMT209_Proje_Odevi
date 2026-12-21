@@ -1,5 +1,6 @@
 package util;
 
+import java.io.BufferedReader;
 import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileReader;
@@ -66,7 +67,7 @@ public final class DosyaIslemleri {
             return liste;
         }
 
-        try (FileReader reader = new FileReader(dosya)) {
+        try (BufferedReader reader = new BufferedReader(new FileReader(dosya))) {
             JsonArray jsonSatislar = JsonParser.parseReader(reader).getAsJsonArray();
             Gson gson = new Gson();
 
@@ -124,7 +125,7 @@ public final class DosyaIslemleri {
             return urunler;
         }
 
-        try (FileReader reader = new FileReader(dosya)) {
+        try (BufferedReader reader = new BufferedReader(new FileReader(dosya))) {
             JsonArray jsonUrunler = JsonParser.parseReader(reader).getAsJsonArray();
 
             for (int i = 0; i < jsonUrunler.size(); i++) {

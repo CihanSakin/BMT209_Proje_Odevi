@@ -25,8 +25,9 @@ public class Musteri extends Kisi {
 
     public void harcamaEkle(double tutar) {
 
+        double oncekiHarcamaBakiyesi = this.toplamHarcama % 100;
         this.toplamHarcama += tutar;
-        this.sadakatPuani += (int) (tutar / 100);
+        this.sadakatPuani += (int) ((oncekiHarcamaBakiyesi + tutar) / 100);
 
     }
 

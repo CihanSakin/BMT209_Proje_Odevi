@@ -1,8 +1,9 @@
 package model;
 
 import exception.GecersizVeriException;
+import service.IndirimUygulanabilir;
 
-public class Buzdolabi extends BuyukEvAleti {
+public class Buzdolabi extends BuyukEvAleti implements IndirimUygulanabilir {
 
     private short icHacimLitre;
     private boolean noFrost;

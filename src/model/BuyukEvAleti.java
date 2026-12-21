@@ -9,6 +9,7 @@ public abstract class BuyukEvAleti extends Urun {
     private char enerjiSinifi;
     private double agirlikKg;
     private boolean ucretsizKurulum;
+    private double ucretsizOlmayanKurulumUcreti = 500.0;
 
     public BuyukEvAleti(String urunKodu, String ad, String marka, double listeFiyati, int stokAdedi, char enerjiSinifi, double agirlikKg, boolean ucretsizKurulum) {
 
@@ -29,7 +30,7 @@ public abstract class BuyukEvAleti extends Urun {
 
         double fiyat = kdvDahilHesapla(getGuncelFiyat());
 
-        return ucretsizKurulum ? fiyat : fiyat + 500.0;
+        return ucretsizKurulum ? fiyat : fiyat + ucretsizOlmayanKurulumUcreti;
 
     }
 
@@ -83,6 +84,22 @@ public abstract class BuyukEvAleti extends Urun {
     public void setUcretsizKurulum(boolean ucretsizKurulum) {
 
         this.ucretsizKurulum = ucretsizKurulum;
+
+    }
+
+    public double getUcretsizOlmayanKurulumUcreti() {
+
+        return ucretsizOlmayanKurulumUcreti;
+
+    }
+
+    public void setUcretsizOlmayanKurulumUcreti(double ucret) {
+
+        if (ucret < 0 || ucret > 10000) {
+            throw new GecersizVeriException("Kurulum ucreti 0 ile 10.000 TL arasinda olmalidir!");
+        }
+
+        this.ucretsizOlmayanKurulumUcreti = ucret;
 
     }
 

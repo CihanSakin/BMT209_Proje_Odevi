@@ -2,6 +2,7 @@ package util;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import model.Urun;
@@ -11,7 +12,7 @@ import model.Urun;
 public class Depo<T extends Urun> {
 
     // Paket ici (default) erisim duzeyi ornegi
-    String depoAdi;
+    private final String depoAdi;
 
     // Ic ice koleksiyon - Kategori Adi -> Urun Listesi
     private final Map<String, List<T>> kategoriMap;
@@ -43,10 +44,31 @@ public class Depo<T extends Urun> {
 
     }
 
+    String depoAdiGetir() {
+        return depoAdi;
+    }
+
     public void urunEkle(T urun) {
 
         String kategori = urun.kategoriAdiGetir();
         kategoriMap.computeIfAbsent(kategori, k -> new ArrayList<>()).add(urun);
+
+    }
+
+    public boolean urunSil(T urun) {
+
+        String kategori = urun.kategoriAdiGetir();
+        List<T> liste = kategoriMap.get(kategori);
+
+        if (liste == null || !liste.remove(urun)) {
+            return false;
+        }
+
+        if (liste.isEmpty()) {
+            kategoriMap.remove(kategori);
+        }
+
+        return true;
 
     }
 
@@ -97,6 +119,12 @@ public class Depo<T extends Urun> {
         }
 
         return null;
+
+    }
+
+    public static <E extends Urun> List<E> benzersizUrunleriGetir(List<E> liste) {
+
+        return new ArrayList<>(new HashSet<>(liste));
 
     }
 
