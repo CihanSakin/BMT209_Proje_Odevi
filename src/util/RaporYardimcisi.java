@@ -78,8 +78,8 @@ public final class RaporYardimcisi {
 
         }
 
-        System.out.println("\nKATEGORI BAZLI STOK VE DEGER MATRISI");
-        System.out.printf("%-20s | %-12s | %-12s | %-15s%n", "Kategori", "Cesit", "Toplam Stok", "Toplam Deger");
+        System.out.println("\033[35m\nKATEGORI BAZLI STOK VE DEGER MATRISI\033[0m");
+        System.out.printf("\033[1;36m%-20s | %-12s | %-12s | %-15s%n\033[0m", "Kategori", "Cesit", "Toplam Stok", "Toplam Deger");
         System.out.println();
 
         int satir = 0;
@@ -92,7 +92,8 @@ public final class RaporYardimcisi {
             Boolean stokVarMi = Boolean.valueOf(stok > 0);
             String durum = stokVarMi ? String.format("%.2f TL", deger) : "Stok Yok";
 
-            System.out.printf("%-20s | %-12d | %-12d | %-15s%n", DESTEKLENEN_KATEGORILER[satir], cesit, stok, durum);
+            String satirRengi = stokVarMi ? "\033[32m" : "\033[33m";
+            System.out.printf(satirRengi + "%-20s | %-12d | %-12d | %-15s%n\033[0m", DESTEKLENEN_KATEGORILER[satir], cesit, stok, durum);
 
             satir++;
 
@@ -124,11 +125,13 @@ public final class RaporYardimcisi {
 
         if (uzunluk <= 0) return;
 
+        System.out.print("\033[36m");
         do {
             System.out.print("=");
             sayac++;
         } while (sayac < uzunluk);
 
+        System.out.print("\033[0m");
         System.out.println();
 
     }

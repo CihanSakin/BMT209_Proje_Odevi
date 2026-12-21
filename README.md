@@ -16,6 +16,7 @@ Uygulama, mağaza operasyonlarını uçtan uca yönetebilmek için 14 temel mod�
 * **Raporlama:** Kategori matrisi ve genel depo özet raporu oluşturma.
 * **Eş Zamanlı Kasa Simülasyonu (*Multithreading*):** Aynı anda birden fazla kasanın satış yapmasını simüle ederek eşzamanlılık (*concurrency*) ve veri tutarlılığını test etme.
 * **Kalıcı Veri Depolama:** Verileri manuel olarak veya çıkış sırasında otomatik olarak dosyaya kaydetme ve sistem başlangıcında geri yükleme.
+* **Renkli Konsol:** Menü, istem, rapor, başarı ve hata mesajları ANSI renk kodlarıyla gösterilir. Renklerin görünmesi için ANSI destekleyen modern bir terminal kullanın.
 
 ---
 
@@ -36,5 +37,5 @@ Uygulama, mağaza operasyonlarını uçtan uca yönetebilmek için 14 temel mod�
 
 * [x] Temel stok, satış, indirim ve raporlama modülleri
 * [x] Çoklu iş parçacığı (Multithreading) ile eş zamanlı kasa simülasyonu
-* [ ] **JSON Veri Entegrasyonu:** `.txt` dosyaları üzerinden çalışan mevcut kayıt sisteminin yapılandırılmış `.json` formatına taşınması
+* [x] **JSON Veri Entegrasyonu:** Ürünler `veri/urunler.json`, satışlar `veri/satislar.json` dosyalarında JSON olarak saklanır
 * [ ] **Gelişmiş Raporlama:** Satış geçmişi ve stok raporlarının `.json` formatında dışa aktarılabilmesi

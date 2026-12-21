@@ -115,12 +115,12 @@ public class Depo<T extends Urun> {
     public static void listeyiYazdir(List<?> liste) {
 
         if (liste == null || liste.isEmpty()) {
-            System.out.println("  (Kayit bulunamadi)");
+            System.out.println("\033[33m  (Kayit bulunamadi)\033[0m");
             return;
         }
 
         for (Object obj : liste) {
-            System.out.println("  -> " + obj);
+            System.out.println("\033[36m  -> " + obj + "\033[0m");
         }
 
     }

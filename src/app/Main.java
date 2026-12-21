@@ -28,10 +28,10 @@ public class Main {
 
     public static void main(String[] args) {
 
-        System.out.println("=================================================================");
-        System.out.println("         EV ALETLERI VE BEYAZ ESYA MAGAZA YONETIM SISTEMI        ");
-        System.out.println("=================================================================");
-        System.out.print("Sistem baslatildi. Kayitli urun cesidi: " + Urun.getToplamUrunCesidiSayaci());
+        System.out.println("\033[36m=================================================================\033[0m");
+        System.out.println("\033[1;36m         EV ALETLERI VE BEYAZ ESYA MAGAZA YONETIM SISTEMI        \033[0m");
+        System.out.println("\033[36m=================================================================\033[0m");
+        System.out.print("\033[32mSistem baslatildi. Kayitli urun cesidi: " + Urun.getToplamUrunCesidiSayaci() + "\033[0m");
 
         boolean devamEt = true;
 
@@ -60,17 +60,17 @@ public class Main {
                     case 13: esZamanliSatisSimulasyonu(); break;
                     case 14: verileriDosyayaKaydet(); break;
                     case 0:
-                        System.out.println("Cikis yapiliyor, veriler otomatik yedekleniyor...");
+                        System.out.println("\033[33mCikis yapiliyor, veriler otomatik yedekleniyor...\033[0m");
 
                         OtomatikYedeklemeThread yedekThread = new OtomatikYedeklemeThread();
                         yedekThread.start();
                         yedekThread.join();
 
-                        System.out.println("Tum veriler guvenle kaydedildi. Iyi gunler!");
+                        System.out.println("\033[32mTum veriler guvenle kaydedildi. Iyi gunler!\033[0m");
                         devamEt = false;
                         break;
                     default:
-                        System.out.println("Gecersiz secim! Lutfen 0-14 arasi bir rakam giriniz.");
+                        System.out.println("\033[31mGecersiz secim! Lutfen 0-14 arasi bir rakam giriniz.\033[0m");
                         break;
                     
                 }
@@ -78,16 +78,16 @@ public class Main {
             } 
             
             catch (GecersizVeriException | YetersizStokException e) {
-                System.out.println("\n[ISLEM HATASI]: " + e.getMessage());
+                System.out.println("\033[31m\n[ISLEM HATASI]: " + e.getMessage() + "\033[0m");
             } 
             
             catch (InterruptedException e) {
-                System.out.println("\n[SISTEM HATASI]: Is parcacigi kesintiye ugradi.");
+                System.out.println("\033[31m\n[SISTEM HATASI]: Is parcacigi kesintiye ugradi.\033[0m");
                 Thread.currentThread().interrupt();
             }
             
             catch (Exception e) {
-                System.out.println("\n[BEKLENMEYEN HATA]: " + e.getMessage());
+                System.out.println("\033[31m\n[BEKLENMEYEN HATA]: " + e.getMessage() + "\033[0m");
             }
 
         }
@@ -100,21 +100,21 @@ public class Main {
 
         System.out.println();
         RaporYardimcisi.cizgiCiz(65);
-        System.out.println("1.  Yeni Urun Ekle (Buzdolabi / Camasir Makinesi / Televizyon)");
-        System.out.println("2.  Tum Urunleri Listele (Siralama Secenekli)");
-        System.out.println("3.  Urun Ara ve Teknik Detay / Kurulum Bilgisi Gor");
-        System.out.println("4.  Stok Artir (Mal Kabul)");
-        System.out.println("5.  Satis Yap (Stok Dus ve Musteri Kaydet)");
-        System.out.println("6.  Kritik Stoktaki Urunleri Raporla");
-        System.out.println("7.  Satis Gecmisini Goruntule");
-        System.out.println("8.  Urun Liste Fiyatini Guncelle");
-        System.out.println("9.  Urune Indirim Uygula");
-        System.out.println("10. Indirimdeki Urunleri Listele");
-        System.out.println("11. Uründeki Indirimi Kaldir");
-        System.out.println("12. Kategori Matrisi ve Depo Ozet Raporu");
-        System.out.println("13. Es Zamanli Kasa Satis Simulasyonu (Multithreading Testi)");
-        System.out.println("14. Verileri Manuel Olarak Dosyaya Kaydet");
-        System.out.println("0.  Kaydet ve Cikis Yap");
+        System.out.println("\033[36m1.  Yeni Urun Ekle (Buzdolabi / Camasir Makinesi / Televizyon)\033[0m");
+        System.out.println("\033[36m2.  Tum Urunleri Listele (Siralama Secenekli)\033[0m");
+        System.out.println("\033[36m3.  Urun Ara ve Teknik Detay / Kurulum Bilgisi Gor\033[0m");
+        System.out.println("\033[36m4.  Stok Artir (Mal Kabul)\033[0m");
+        System.out.println("\033[36m5.  Satis Yap (Stok Dus ve Musteri Kaydet)\033[0m");
+        System.out.println("\033[36m6.  Kritik Stoktaki Urunleri Raporla\033[0m");
+        System.out.println("\033[36m7.  Satis Gecmisini Goruntule\033[0m");
+        System.out.println("\033[36m8.  Urun Liste Fiyatini Guncelle\033[0m");
+        System.out.println("\033[36m9.  Urune Indirim Uygula\033[0m");
+        System.out.println("\033[36m10. Indirimdeki Urunleri Listele\033[0m");
+        System.out.println("\033[36m11. Uründeki Indirimi Kaldir\033[0m");
+        System.out.println("\033[36m12. Kategori Matrisi ve Depo Ozet Raporu\033[0m");
+        System.out.println("\033[36m13. Es Zamanli Kasa Satis Simulasyonu (Multithreading Testi)\033[0m");
+        System.out.println("\033[36m14. Verileri Manuel Olarak Dosyaya Kaydet\033[0m");
+        System.out.println("\033[33m0.  Kaydet ve Cikis Yap\033[0m");
         RaporYardimcisi.cizgiCiz(65);
 
     }
@@ -122,13 +122,13 @@ public class Main {
     // 1. Urun Ekleme
     private static void urunEkleMenusu() {
 
-        System.out.println("\n--- YENI URUN EKLEME ---");
-        System.out.println("Kategori Secin: [1] Buzdolabi | [2] Camasir Makinesi | [3] Televizyon");
+        System.out.println("\033[35m\n--- YENI URUN EKLEME ---\033[0m");
+        System.out.println("\033[34mKategori Secin: [1] Buzdolabi | [2] Camasir Makinesi | [3] Televizyon\033[0m");
 
         int tur = intOku("Tur: ");
 
         if (tur < 1 || tur > 3) {
-            System.out.println("Gecersiz kategori secimi!");
+            System.out.println("\033[31mGecersiz kategori secimi!\033[0m");
             return;
         }
 
@@ -151,7 +151,7 @@ public class Main {
             Buzdolabi bz = new Buzdolabi(kod, ad, marka, fiyat, stok, enerji, agirlik, kurulum, hacim, noFrost, kapi, renk);
             yonetim.urunEkle(bz);
 
-            System.out.println("Buzdolabi basariyla eklendi: " + bz.kisaOzetGetir());
+            System.out.println("\033[32mBuzdolabi basariyla eklendi: " + bz.kisaOzetGetir() + "\033[0m");
 
         }
         
@@ -168,7 +168,7 @@ public class Main {
             CamasirMakinesi cm = new CamasirMakinesi(kod, ad, marka, fiyat, stok, enerji, agirlik, kurulum, kapasite, devir, kurutmali, su);
             yonetim.urunEkle(cm);
 
-            System.out.println("Camasir makinesi basariyla eklendi: " + cm.kisaOzetGetir());
+            System.out.println("\033[32mCamasir makinesi basariyla eklendi: " + cm.kisaOzetGetir() + "\033[0m");
 
         }
         
@@ -182,7 +182,7 @@ public class Main {
             Televizyon tv = new Televizyon(kod, ad, marka, fiyat, stok, inc, cozunurluk, smart, panel);
             yonetim.urunEkle(tv);
 
-            System.out.println("Televizyon basariyla eklendi: " + tv.kisaOzetGetir());
+            System.out.println("\033[32mTelevizyon basariyla eklendi: " + tv.kisaOzetGetir() + "\033[0m");
         }
     }
 
@@ -192,11 +192,11 @@ public class Main {
         List<Urun> liste = yonetim.tumUrunler();
 
         if (liste.isEmpty()) {
-            System.out.println("Sistemde kayitli urun bulunmuyor.");
+            System.out.println("\033[33mSistemde kayitli urun bulunmuyor.\033[0m");
             return;
         }
 
-        System.out.println("\nSiralama Secin: [1] Varsayilan | [2] Fiyata Gore Artan | [3] Stoga Gore Azalan");
+        System.out.println("\033[34m\nSiralama Secin: [1] Varsayilan | [2] Fiyata Gore Artan | [3] Stoga Gore Azalan\033[0m");
 
         int sira = intOku("Secim: ");
 
@@ -208,10 +208,10 @@ public class Main {
             Collections.sort(liste, RaporYardimcisi.stogaGoreAzalanComparator());
         }
 
-        System.out.println("\n--- MAGAZA URUN LISTESI ---");
+        System.out.println("\033[35m\n--- MAGAZA URUN LISTESI ---\033[0m");
         Depo.listeyiYazdir(liste);
 
-        System.out.printf("Toplam Envanter Degeri: %.2f TL%n", Depo.genelStokDegeriTopla(liste));
+        System.out.printf("\033[32mToplam Envanter Degeri: %.2f TL%n\033[0m", Depo.genelStokDegeriTopla(liste));
 
     }
 
@@ -223,20 +223,20 @@ public class Main {
         List<Urun> sonuclar = yonetim.urunAra(aranan);
 
         if (sonuclar.isEmpty()) {
-            System.out.println("Eslesen urun bulunamadi.");
+            System.out.println("\033[33mEslesen urun bulunamadi.\033[0m");
             return;
         }
 
-        System.out.println("\n--- BULUNAN URUNLER ---");
+        System.out.println("\033[35m\n--- BULUNAN URUNLER ---\033[0m");
 
         for (Urun u : sonuclar) {
 
-            System.out.println(u);
+            System.out.println("\033[36m" + u + "\033[0m");
 
             if (u instanceof BuyukEvAleti bea) {
 
-                System.out.printf("   * KDV Dahil Kurulumlu Fiyat: %.2f TL%n", bea.kdvDahilKurulumluFiyat());
-                System.out.println("   * Kurulum Talimati: " + bea.kurulumNotuGetir());
+                System.out.printf("\033[32m   * KDV Dahil Kurulumlu Fiyat: %.2f TL%n\033[0m", bea.kdvDahilKurulumluFiyat());
+                System.out.println("\033[34m   * Kurulum Talimati: " + bea.kurulumNotuGetir() + "\033[0m");
 
             }
 
@@ -253,18 +253,18 @@ public class Main {
         yonetim.stokArtir(kod, miktar);
 
         Urun u = yonetim.urunBul(kod);
-        System.out.println("Stok guncellendi! Yeni durum -> " + u.kisaOzetGetir());
+        System.out.println("\033[32mStok guncellendi! Yeni durum -> " + u.kisaOzetGetir() + "\033[0m");
 
     }
 
     // 5. Satis Yap
     private static void satisYapMenusu() throws YetersizStokException {
 
-        System.out.println("\n--- SATIS ISLEMI ---");
-        System.out.println("Kayitli Musteriler:");
+        System.out.println("\033[35m\n--- SATIS ISLEMI ---\033[0m");
+        System.out.println("\033[34mKayitli Musteriler:\033[0m");
 
         for (Musteri m : yonetim.getMusteriSeti()) {
-            System.out.println("  * " + m);
+            System.out.println("\033[36m  * " + m + "\033[0m");
         }
 
         String kod = metinOku("Satilacak Urun Kodu: ");
@@ -273,8 +273,8 @@ public class Main {
 
         Satis gerceklesenSatis = yonetim.satisYap(kod, musteriAdi, adet);
 
-        System.out.println("\n[SATIS BASARILI] Fis Olusturuldu:");
-        System.out.println(gerceklesenSatis);
+        System.out.println("\033[32m\n[SATIS BASARILI] Fis Olusturuldu:\033[0m");
+        System.out.println("\033[32m" + gerceklesenSatis + "\033[0m");
 
         new OtomatikYedeklemeThread().start();
 
@@ -283,7 +283,7 @@ public class Main {
     // 6. Kritik Stok Raporu
     private static void kritikStokRaporu() {
 
-        System.out.println("\n--- KRITIK STOK RAPORU (Stok <= " + Urun.KRITIK_STOK_SINIRI + ") ---");
+        System.out.println("\033[33m\n--- KRITIK STOK RAPORU (Stok <= " + Urun.KRITIK_STOK_SINIRI + ") ---\033[0m");
 
         List kritik = yonetim.kritikStokUrunleriGetir();
         Depo.listeyiYazdir(kritik);
@@ -292,14 +292,14 @@ public class Main {
     // 7. Satis Gecmisi
     private static void satisGecmisiniGor() {
 
-        System.out.println("\n--- SATIS GECMISI ---");
+        System.out.println("\033[35m\n--- SATIS GECMISI ---\033[0m");
 
         if (yonetim.getSatisGecmisi().isEmpty()) {
-            System.out.println("Henuz gerceklesmis bir satis bulunmuyor.");
+            System.out.println("\033[33mHenuz gerceklesmis bir satis bulunmuyor.\033[0m");
             return;
         }
 
-        System.out.println("Siralama: [1] Tarihe Gore (TreeSet Dogal) | [2] Tutara Gore Azalan (Comparator)");
+        System.out.println("\033[34mSiralama: [1] Tarihe Gore (TreeSet Dogal) | [2] Tutara Gore Azalan (Comparator)\033[0m");
         
         int secim = intOku("Secim: ");
 
@@ -316,7 +316,7 @@ public class Main {
         else {
 
             for (Satis s : yonetim.getSatisGecmisi()) {
-                System.out.println("  -> " + s);
+                System.out.println("\033[36m  -> " + s + "\033[0m");
             }
 
         }
@@ -331,7 +331,7 @@ public class Main {
         Urun u = yonetim.urunBul(kod);
 
         if (u == null) {
-            System.out.println("Urun bulunamadi!");
+            System.out.println("\033[31mUrun bulunamadi!\033[0m");
             return;
         }
 
@@ -339,7 +339,7 @@ public class Main {
 
         u.setListeFiyati(yeniFiyat);
 
-        System.out.println("Fiyat guncellendi -> " + u);
+        System.out.println("\033[32mFiyat guncellendi -> " + u + "\033[0m");
 
     }
 
@@ -350,21 +350,21 @@ public class Main {
         Urun u = yonetim.urunBul(kod);
 
         if (u == null) {
-            System.out.println("Urun bulunamadi!");
+            System.out.println("\033[31mUrun bulunamadi!\033[0m");
             return;
         }
 
         double oran = doubleOku("Indirim Orani (%1 - %89): ");
         u.indirimUygula(oran);
 
-        System.out.println("Indirim uygulandi -> " + u);
+        System.out.println("\033[32mIndirim uygulandi -> " + u + "\033[0m");
 
     }
 
     // 10. Indirimli Urunleri Listele
     private static void indirimliUrunleriListele() {
 
-        System.out.println("\n--- INDIRIMDEKI URUNLER ---");
+        System.out.println("\033[35m\n--- INDIRIMDEKI URUNLER ---\033[0m");
 
         List indirimliler = yonetim.indirimliUrunleriGetir();
 
@@ -379,13 +379,13 @@ public class Main {
         Urun u = yonetim.urunBul(kod);
 
         if (u == null) {
-            System.out.println("Urun bulunamadi!");
+            System.out.println("\033[31mUrun bulunamadi!\033[0m");
             return;
         }
 
         u.indirimiKaldir();
 
-        System.out.println("Indirim kaldirildi, liste fiyatina donuldu -> " + u);
+        System.out.println("\033[32mIndirim kaldirildi, liste fiyatina donuldu -> " + u + "\033[0m");
 
     }
 
@@ -394,7 +394,7 @@ public class Main {
 
         RaporYardimcisi.kategoriMatrisRaporuYazdir(yonetim.tumUrunler());
 
-        System.out.println("\n--- GENEL DEPO OZETI ---");
+        System.out.println("\033[35m\n--- GENEL DEPO OZETI ---\033[0m");
         System.out.println(yonetim.getAnaDepo().ozetHesapla());
 
     }
@@ -402,17 +402,17 @@ public class Main {
     // 13. Multithreading Testi (Runnable + join)
     private static void esZamanliSatisSimulasyonu() throws InterruptedException {
 
-        System.out.println("\n--- ES ZAMANLI KASA SATIS SIMULASYONU ---");
+        System.out.println("\033[35m\n--- ES ZAMANLI KASA SATIS SIMULASYONU ---\033[0m");
         String kod = metinOku("Test edilecek urun kodu (Orn: BZ-102): ");
 
         Urun u = yonetim.urunBul(kod);
 
         if (u == null) {
-            System.out.println("Urun bulunamadi!");
+            System.out.println("\033[31mUrun bulunamadi!\033[0m");
             return;
         }
 
-        System.out.println("Islem Oncesi Stok: " + u.getStokAdedi() + " Adet");
+        System.out.println("\033[34mIslem Oncesi Stok: " + u.getStokAdedi() + " Adet\033[0m");
 
         int talepAdedi = Math.max(1, u.getStokAdedi());
 
@@ -426,7 +426,7 @@ public class Main {
         kasa1.join();
         kasa2.join();
 
-        System.out.println("Islem Sonrasi Kalan Stok: " + u.getStokAdedi() + " Adet");
+        System.out.println("\033[34mIslem Sonrasi Kalan Stok: " + u.getStokAdedi() + " Adet\033[0m");
 
     }
 
@@ -437,18 +437,18 @@ public class Main {
 
             yonetim.tumVerileriDosyayaKaydet();
 
-            System.out.println("Tum urunler ve satis gecmisi 'veri/' klasorune basariyla kaydedildi.");
+            System.out.println("\033[32mTum urunler ve satis gecmisi 'veri/' klasorune basariyla kaydedildi.\033[0m");
 
         }
         
         catch (IOException e) {
-            System.out.println("Dosya kaydetme hatasi: " + e.getMessage());
+            System.out.println("\033[31mDosya kaydetme hatasi: " + e.getMessage() + "\033[0m");
         }
 
     }
 
     private static String metinOku(String mesaj) {
-        System.out.print(mesaj);
+        System.out.print("\033[33m" + mesaj + "\033[0m");
         return scanner.nextLine().trim();
     }
 
@@ -456,14 +456,14 @@ public class Main {
 
         while (true) {
 
-            System.out.print(mesaj);
+            System.out.print("\033[33m" + mesaj + "\033[0m");
 
             try {
                 return Integer.parseInt(scanner.nextLine().trim());
             }
             
             catch (NumberFormatException e) {
-                System.out.println("Hata: Lutfen gecerli bir tam sayi giriniz!");
+                System.out.println("\033[31mHata: Lutfen gecerli bir tam sayi giriniz!\033[0m");
             }
 
         }
@@ -474,14 +474,14 @@ public class Main {
 
         while (true) {
 
-            System.out.print(mesaj);
+            System.out.print("\033[33m" + mesaj + "\033[0m");
 
             try {
                 return Double.parseDouble(scanner.nextLine().trim().replace(",", "."));
             }
             
             catch (NumberFormatException e) {
-                System.out.println("Hata: Lutfen gecerli bir ondalikli sayi giriniz!");
+                System.out.println("\033[31mHata: Lutfen gecerli bir ondalikli sayi giriniz!\033[0m");
             }
 
         }
@@ -492,7 +492,7 @@ public class Main {
 
         while (true) {
 
-            System.out.print(mesaj);
+            System.out.print("\033[33m" + mesaj + "\033[0m");
 
             String girdi = scanner.nextLine().trim().toUpperCase();
 
@@ -504,7 +504,7 @@ public class Main {
                 return false;
             }
 
-            System.out.println("Hata: Lutfen 'E' (Evet) veya 'H' (Hayir) giriniz!");
+            System.out.println("\033[31mHata: Lutfen 'E' (Evet) veya 'H' (Hayir) giriniz!\033[0m");
 
         }
 

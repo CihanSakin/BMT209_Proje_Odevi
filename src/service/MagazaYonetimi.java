@@ -240,7 +240,7 @@ public class MagazaYonetimi {
             }
             
             catch (IOException e) {
-                System.out.println("[Arka Plan Yedekleme Hatasi]: " + e.getMessage());
+                System.out.println("\033[31m[Arka Plan Yedekleme Hatasi]: " + e.getMessage() + "\033[0m");
             }
 
         }
@@ -269,11 +269,11 @@ public class MagazaYonetimi {
 
             try {
                 Satis s = MagazaYonetimi.getInstance().satisYap(urunKodu, musteriAdi, adet);
-                System.out.println("  [" + kasaAdi + " BASARILI] -> " + s);
+                System.out.println("\033[32m  [" + kasaAdi + " BASARILI] -> " + s + "\033[0m");
             }
             
             catch (YetersizStokException | GecersizVeriException e) {
-                System.out.println("  [" + kasaAdi + " ENGELLENDI] -> " + e.getMessage());
+                System.out.println("\033[31m  [" + kasaAdi + " ENGELLENDI] -> " + e.getMessage() + "\033[0m");
             }
 
         }
