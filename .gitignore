@@ -1,0 +1,15 @@
+# Java Files and Folders
+*.class
+out/
+bin/
+build/
+target/
+
+# IntelliJ IDEA Files
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# VS Code Files
+.vscode/

@@ -468,7 +468,7 @@ public class Main {
 
             yonetim.tumVerileriDosyayaKaydet();
 
-            System.out.println("\033[32mTum urunler ve satis gecmisi 'veri/' klasorune basariyla kaydedildi.\033[0m");
+            System.out.println("\033[32mTum urunler ve satis gecmisi 'data/' klasorune basariyla kaydedildi.\033[0m");
 
         }
         

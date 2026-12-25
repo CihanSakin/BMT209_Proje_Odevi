@@ -25,7 +25,7 @@ import model.Urun;
 
 public final class DosyaIslemleri {
 
-    private static final String VERI_KLASORU = "veri";
+    private static final String VERI_KLASORU = "data";
     private static final String URUN_DOSYA_YOLU = VERI_KLASORU + File.separator + "urunler.json";
     private static final String SATIS_DOSYA_YOLU = VERI_KLASORU + File.separator + "satislar.json";
     private static final DateTimeFormatter TARIH_FORMAT = DateTimeFormatter.ISO_LOCAL_DATE_TIME;
@@ -42,16 +42,17 @@ public final class DosyaIslemleri {
 
     }
 
-    public static void satislariKaydet(Collection<Satis> satislar) throws IOException {
+    public static synchronized void satislariKaydet(Collection<Satis> satislar) throws IOException {
 
         klasorKontrol();
 
         List<SatisKaydi> kayitlar = new ArrayList<>();
+
         for (Satis satis : satislar) {
             kayitlar.add(new SatisKaydi(satis));
         }
 
-        try (BufferedWriter writer = new BufferedWriter(new FileWriter(SATIS_DOSYA_YOLU))) {
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter(SATIS_DOSYA_YOLU, java.nio.charset.StandardCharsets.UTF_8))) {
             writer.write(new Gson().toJson(kayitlar));
         }
 
@@ -63,7 +64,7 @@ public final class DosyaIslemleri {
 
         File dosya = new File(SATIS_DOSYA_YOLU);
 
-        if (!dosya.exists()) {
+        if (!dosya.exists() || dosya.length() == 0) {
             return liste;
         }
 
@@ -101,16 +102,18 @@ public final class DosyaIslemleri {
 
             if (u instanceof Buzdolabi) {
                 jsonUrun.addProperty("tur", "BUZDOLABI");
-            } else if (u instanceof CamasirMakinesi) {
+            }
+            else if (u instanceof CamasirMakinesi) {
                 jsonUrun.addProperty("tur", "CAMASIR");
-            } else if (u instanceof Televizyon) {
+            }
+            else if (u instanceof Televizyon) {
                 jsonUrun.addProperty("tur", "TV");
             }
 
             jsonUrunler.add(jsonUrun);
         }
 
-        try (BufferedWriter writer = new BufferedWriter(new FileWriter(URUN_DOSYA_YOLU))) {
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter(URUN_DOSYA_YOLU, java.nio.charset.StandardCharsets.UTF_8))) {
             writer.write(gson.toJson(jsonUrunler));
         }
     }
@@ -121,7 +124,7 @@ public final class DosyaIslemleri {
 
         File dosya = new File(URUN_DOSYA_YOLU);
 
-        if (!dosya.exists()) {
+        if (!dosya.exists() || dosya.length() == 0) {
             return urunler;
         }
 
