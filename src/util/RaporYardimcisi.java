@@ -8,7 +8,7 @@ import model.Urun;
 
 public final class RaporYardimcisi {
 
-    public static final String[] DESTEKLENEN_KATEGORILER = {"Buzdolabi", "Camasir Makinesi", "Televizyon"};
+    public static final String[] DESTEKLENEN_KATEGORILER = {"Buzdolabi", "Camasir Makinesi", "Televizyon", "Bulasik Makinesi", "Firin"};
 
     private RaporYardimcisi() {}
 

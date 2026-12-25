@@ -1,1 +1,29 @@
-[]
+[
+  {
+    "satisId": 1001,
+    "urunKodu": "F-329",
+    "urunAdi": "Bosch Innox Firin HXR391H51T 66",
+    "musteriAdi": "Ahmet Bakir",
+    "adet": 1,
+    "toplamTutar": 53186.25,
+    "satisTarihi": "2026-12-25T19:39:22.5287082"
+  },
+  {
+    "satisId": 1002,
+    "urunKodu": "F-329",
+    "urunAdi": "Bosch Innox Firin HXR391H51T 66",
+    "musteriAdi": "Ali Yansi",
+    "adet": 1,
+    "toplamTutar": 53186.25,
+    "satisTarihi": "2026-12-25T19:40:26.211489"
+  },
+  {
+    "satisId": 1004,
+    "urunKodu": "F-329",
+    "urunAdi": "Bosch Innox Firin HXR391H51T 66",
+    "musteriAdi": "Pelin Buzca",
+    "adet": 1,
+    "toplamTutar": 53186.25,
+    "satisTarihi": "2026-12-25T20:03:53.5527405"
+  }
+]

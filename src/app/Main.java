@@ -414,7 +414,7 @@ public class Main {
             return;
         }
 
-        double oran = doubleOku("Indirim Orani (%1 - %89): ");
+        double oran = doubleOku("Indirim Orani (%1 - %95): ");
         u.indirimUygula(oran);
 
         System.out.println("\033[32mIndirim uygulandi -> " + u + "\033[0m");
@@ -460,9 +460,9 @@ public class Main {
     }
 
     // 13. Multithreading Testi (Runnable + join)
-    private static void esZamanliSatisSimulasyonu() throws InterruptedException {
+    private static void esZamanliSatisSimulasyonu() throws InterruptedException, YetersizStokException {
 
-        System.out.println("\033[35m\n--- ES ZAMANLI KASA SATIS SIMULASYONU ---\033[0m");
+        System.out.println("\033[35m\n- Es Zamanli Kasa Satis Simulasyonu (Multithreading Testi) -\033[0m");
         String kod = metinOku("Test edilecek urun kodu (Orn: BZ-102): ");
 
         Urun u = yonetim.urunBul(kod);
@@ -472,13 +472,24 @@ public class Main {
             return;
         }
 
+        int baslangicStok = u.getStokAdedi();
+
+        if (baslangicStok <= 0) {
+            System.out.println("\033[31mSimulasyon icin urunde en az 1 adet stok olmalidir!\033[0m");
+            return;
+        }
+
         System.out.println("\033[34mIslem Oncesi Stok: " + u.getStokAdedi() + " Adet\033[0m");
 
-        int talepAdedi = Math.max(1, u.getStokAdedi());
+        int fark = baslangicStok - 1;
+
+        if (fark > 0) {
+            u.stokAzalt(fark);
+        }
 
         // Aynı anda satış testi
-        Thread kasa1 = new Thread(new EsZamanliSatisGorevi("KASA-1", kod, "Ahmet Yilmaz", talepAdedi));
-        Thread kasa2 = new Thread(new EsZamanliSatisGorevi("KASA-2", kod, "Zeynep Kaya", talepAdedi));
+        Thread kasa1 = new Thread(new EsZamanliSatisGorevi("KASA-1", kod, "SimulasyonTestMusteri-1", 1));
+        Thread kasa2 = new Thread(new EsZamanliSatisGorevi("KASA-2", kod, "SimulasyonTestMusteri-2", 1));
 
         kasa1.start();
         kasa2.start();
@@ -486,7 +497,11 @@ public class Main {
         kasa1.join();
         kasa2.join();
 
-        System.out.println("\033[34mIslem Sonrasi Kalan Stok: " + u.getStokAdedi() + " Adet\033[0m");
+        System.out.println("\033[34mIslem Sonrasi Kalan Stok: " + u.getStokAdedi() + "Adet (1 kasa aldi, digeri engellendi)\033[0m");
+
+        // Stoğu ve satış geçmişini testten önceki hale getir
+        u.stokArtir(baslangicStok - u.getStokAdedi());
+        yonetim.getSatisGecmisi().removeIf(s -> s.getMusteriAdi().contains("(SimulasyonTestMusteri)"));
 
     }
 

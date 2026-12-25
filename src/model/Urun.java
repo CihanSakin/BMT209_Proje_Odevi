@@ -112,8 +112,8 @@ public abstract class Urun implements IndirimUygulanabilir, Raporlanabilir {
     @Override
     public void indirimUygula(double indirimOrani) {
 
-        if (indirimOrani <= 0 || indirimOrani >= 90) {
-            throw new GecersizVeriException("Indirim orani %1 ile %89 arasinda olmalidir!");
+        if (indirimOrani < 1 || indirimOrani > 95) {
+            throw new GecersizVeriException("Indirim orani %1 ile %95 arasinda olmalidir!");
         }
 
         this.guncelFiyat = this.listeFiyati - (this.listeFiyati * indirimOrani / 100.0);
@@ -208,9 +208,13 @@ public abstract class Urun implements IndirimUygulanabilir, Raporlanabilir {
             throw new GecersizVeriException("Fiyat 0 ile 1.000.000 TL arasinda olmalidir!");
         }
 
-        this.listeFiyati = listeFiyati;
-
-        if (!this.indirimde) {
+        if (this.indirimde && this.listeFiyati > 0) {
+            double mevcutOran = (this.listeFiyati - this.guncelFiyat) * 100.0 / this.listeFiyati;
+            this.listeFiyati = listeFiyati;
+            this.guncelFiyat = listeFiyati - (listeFiyati * mevcutOran / 100.0);
+        }
+        else {
+            this.listeFiyati = listeFiyati;
             this.guncelFiyat = listeFiyati;
         }
 
