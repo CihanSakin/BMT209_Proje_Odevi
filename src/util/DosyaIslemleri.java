@@ -19,9 +19,12 @@ import com.google.gson.JsonParser;
 
 import model.Buzdolabi;
 import model.CamasirMakinesi;
-import model.Satis;
 import model.Televizyon;
+import model.BulasikMakinesi;
+import model.Firin;
 import model.Urun;
+import model.Satis;
+
 
 public final class DosyaIslemleri {
 
@@ -109,6 +112,12 @@ public final class DosyaIslemleri {
             else if (u instanceof Televizyon) {
                 jsonUrun.addProperty("tur", "TV");
             }
+            else if (u instanceof BulasikMakinesi) {
+                jsonUrun.addProperty("tur", "BULASIKMAKINESI");
+            }
+            else if (u instanceof Firin) {
+                jsonUrun.addProperty("tur", "FIRIN");
+            }
 
             jsonUrunler.add(jsonUrun);
         }
@@ -152,6 +161,7 @@ public final class DosyaIslemleri {
                             jsonUrun.get("renk").getAsString()
                         );
                         break;
+                    
                     case "CAMASIR":
                         urun = new CamasirMakinesi(
                             jsonUrun.get("urunKodu").getAsString(),
@@ -168,6 +178,7 @@ public final class DosyaIslemleri {
                             jsonUrun.get("suTuketimiLitre").getAsFloat()
                         );
                         break;
+                    
                     case "TV":
                         urun = new Televizyon(
                             jsonUrun.get("urunKodu").getAsString(),
@@ -181,6 +192,38 @@ public final class DosyaIslemleri {
                             jsonUrun.get("panelTipi").getAsString()
                         );
                         break;
+
+                    case "BULASIKMAKINESI":
+                        urun = new BulasikMakinesi(
+                            jsonUrun.get("urunKodu").getAsString(),
+                            jsonUrun.get("ad").getAsString(),
+                            jsonUrun.get("marka").getAsString(),
+                            jsonUrun.get("listeFiyati").getAsDouble(),
+                            jsonUrun.get("stokAdedi").getAsInt(),
+                            jsonUrun.get("enerjiSinifi").getAsString().charAt(0),
+                            jsonUrun.get("agirlikKg").getAsDouble(),
+                            jsonUrun.get("ucretsizKurulum").getAsBoolean(),
+                            jsonUrun.get("kisilikKapasite").getAsInt(),
+                            jsonUrun.get("programSayisi").getAsInt(),
+                            jsonUrun.get("suTuketimiLitre").getAsFloat(),
+                            jsonUrun.get("otomatikKapiAcma").getAsBoolean()
+                        );
+                        break;
+
+                    case "FIRIN":
+                        urun = new Firin(
+                            jsonUrun.get("urunKodu").getAsString(),
+                            jsonUrun.get("ad").getAsString(),
+                            jsonUrun.get("marka").getAsString(),
+                            jsonUrun.get("listeFiyati").getAsDouble(),
+                            jsonUrun.get("stokAdedi").getAsInt(),
+                            jsonUrun.get("icHacimLitre").getAsDouble(),
+                            jsonUrun.get("maxSicaklik").getAsFloat(),
+                            jsonUrun.get("programSayisi").getAsInt(),
+                            jsonUrun.get("kendiniTemizleme").getAsBoolean()
+                        );
+                        break;
+
                     default:
                         continue;
                 }

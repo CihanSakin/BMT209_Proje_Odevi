@@ -44,8 +44,8 @@ public class Firin extends Urun {
 
         public void setIcHacimLitre(double icHacimLitre) {
 
-            if (icHacimLitre < 0 || icHacimLitre > 30) {
-                throw new GecersizVeriException("İç hacim 0 ila 30 arasında olmalıdır.");
+            if (icHacimLitre < 10 || icHacimLitre > 120) {
+                throw new GecersizVeriException("Ic hacim 10 ila 120 arasinda olmalidir!");
             }
 
             this.icHacimLitre = icHacimLitre;
@@ -86,7 +86,7 @@ public class Firin extends Urun {
         @Override
         public String toString() {
 
-            return super.toString() + String.format(" | %f Litre | %f Max Sıcaklık | %d Program Sayısı | (Kendini Temizleme: %s)", icHacimLitre, maxSicaklik, programSayisi, kendiniTemizleme ? "Evet" : "Hayir");
+            return super.toString() + String.format(" | %f Litre | %f Max Sicaklik | %d Program Sayisi | (Kendini Temizleme: %s)", icHacimLitre, maxSicaklik, programSayisi, kendiniTemizleme ? "Evet" : "Hayir");
 
         }
 

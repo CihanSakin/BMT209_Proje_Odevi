@@ -44,7 +44,7 @@ public class BulasikMakinesi extends BuyukEvAleti{
         public void setKisilikKapasite(int kisilikKapasite) {
 
             if (kisilikKapasite < 3 || kisilikKapasite > 20) {
-                throw new GecersizVeriException("Yikama kapasitesi 3-20 kişi arasinda olmalidir!");
+                throw new GecersizVeriException("Yikama kapasitesi 3-20 kisi arasinda olmalidir!");
             }
 
             this.kisilikKapasite = kisilikKapasite;
@@ -90,7 +90,7 @@ public class BulasikMakinesi extends BuyukEvAleti{
         @Override
         public String toString() {
 
-            return super.toString() + String.format(" | Kişilik Kapasite: %dkişi | Program Sayısı: %d | Otomatik Kapak açma: %s", kisilikKapasite, programSayisi, otomatikKapiAcma ? "Evet" : "Hayir");
+            return super.toString() + String.format(" | Kisilik Kapasite: %dkisi | Program Sayisi: %d | Otomatik Kapak acma: %s", kisilikKapasite, programSayisi, otomatikKapiAcma ? "Evet" : "Hayir");
 
         }
 

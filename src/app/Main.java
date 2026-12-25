@@ -8,13 +8,15 @@ import java.util.Scanner;
 
 import exception.GecersizVeriException;
 import exception.YetersizStokException;
-import model.Buzdolabi;
 import model.BuyukEvAleti;
+import model.Buzdolabi;
 import model.CamasirMakinesi;
-import model.Musteri;
-import model.Satis;
 import model.Televizyon;
+import model.BulasikMakinesi;
+import model.Firin;
+import model.Musteri;
 import model.Urun;
+import model.Satis;
 import service.MagazaYonetimi;
 import service.MagazaYonetimi.EsZamanliSatisGorevi;
 import service.MagazaYonetimi.OtomatikYedeklemeThread;
@@ -102,7 +104,7 @@ public class Main {
 
         System.out.println();
         RaporYardimcisi.cizgiCiz(65);
-        System.out.println("\033[36m1.  Yeni Urun Ekle (Buzdolabi / Camasir Makinesi / Televizyon)\033[0m");
+        System.out.println("\033[36m1.  Yeni Urun Ekle (Buzdolabi / Camasir M. / Televizyon / Bulasik M. / Firin)\033[0m");
         System.out.println("\033[36m2.  Tum Urunleri Listele (Siralama Secenekli)\033[0m");
         System.out.println("\033[36m3.  Urun Ara ve Teknik Detay / Kurulum Bilgisi Gor\033[0m");
         System.out.println("\033[36m4.  Stok Artir (Mal Kabul)\033[0m");
@@ -126,11 +128,11 @@ public class Main {
     private static void urunEkleMenusu() {
 
         System.out.println("\033[35m\n--- YENI URUN EKLEME ---\033[0m");
-        System.out.println("\033[34mKategori Secin: [1] Buzdolabi | [2] Camasir Makinesi | [3] Televizyon\033[0m");
+        System.out.println("\033[34mKategori Secin: [1] Buzdolabi | [2] Camasir M. | [3] Televizyon | [4] Bulasik M. | [5] Firin\033[0m");
 
         int tur = intOku("Tur: ");
 
-        if (tur < 1 || tur > 3) {
+        if (tur < 1 || tur > 5) {
             System.out.println("\033[31mGecersiz kategori secimi!\033[0m");
             return;
         }
@@ -175,8 +177,7 @@ public class Main {
 
         }
         
-        else {
-
+        else if (tur == 3) {
             int inc = intOku("Ekran Boyutu (19-120 Inc): ");
             String cozunurluk = metinOku("Cozunurluk (Orn: 4K UHD): ");
             boolean smart = booleanOku("Smart TV Mi? (E/H): ");
@@ -187,6 +188,34 @@ public class Main {
 
             System.out.println("\033[32mTelevizyon basariyla eklendi: " + tv.kisaOzetGetir() + "\033[0m");
         }
+
+        else if (tur == 4) {
+            char enerji = metinOku("Enerji Sinifi (A-G): ").charAt(0);
+            double agirlik = doubleOku("Agirlik (kg): ");
+            boolean kurulum = booleanOku("Ucretsiz Kurulum Var Mi? (E/H): ");
+            int kisilik = intOku("Kisilik Kapasite (3-20): ");
+            int program = intOku("Program Sayisi: ");
+            float su = (float) doubleOku("Su Tuketimi (Litre): ");
+            boolean otoKapak = booleanOku("Otomatik Kapi Acma Var Mi? (E/H): ");
+
+            BulasikMakinesi bm = new BulasikMakinesi(kod, ad, marka, fiyat, stok, enerji, agirlik, kurulum, kisilik, program, su, otoKapak);
+            yonetim.urunEkle(bm);
+
+            System.out.println("\033[32mBulasik makinesi basariyla eklendi: " + bm.kisaOzetGetir() + "\033[0m");
+        }
+
+        else {
+            double hacim = doubleOku("Ic Hacim (Litre, 10-120): ");
+            float sicaklik = (float) doubleOku("Max Sicaklik (Derece): ");
+            int program = intOku("Program Sayisi: ");
+            boolean temizleme = booleanOku("Kendini Temizleme Var Mi? (E/H): ");
+
+            Firin fr = new Firin(kod, ad, marka, fiyat, stok, hacim, sicaklik, program, temizleme);
+            yonetim.urunEkle(fr);
+
+            System.out.println("\033[32mFirin basariyla eklendi: " + fr.kisaOzetGetir() + "\033[0m");
+        }
+
     }
 
     // 2. Tum Urunleri Listele
