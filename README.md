@@ -49,4 +49,4 @@ java -cp ".\out;.\lib\gson-2.11.0.jar" app.Main
 * [x] Temel stok, satış, indirim ve kategori matrisi raporlama modülleri
 * [x] Çoklu iş parçacığı (Multithreading) ile eş zamanlı kasa simülasyonu
 * [x] JSON Veri Entegrasyonu: Ürünler `data/urunler.json`, satışlar `data/satislar.json` dosyalarında saklanır
-* [ ] Gelişmiş Raporlama: Satış geçmişi ve stok raporlarının dışa aktarılabilmesi
+* [x] Gelişmiş Raporlama: Satış geçmişi ve stok raporlarının görüntülenebilmesi
