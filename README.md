@@ -29,8 +29,8 @@ Projeyi çalıştırmak için bilgisayarınızda **Java Development Kit (JDK) 17
 Proje ana dizininde terminali açarak kaynak kodları derleyip çalıştırabilirsiniz:
 
 ```powershell
-\$javaDosyalari = Get-ChildItem -Recurse .\src -Filter *.java | ForEach-Object FullName
-javac -encoding UTF-8 -cp ".\lib\gson-2.11.0.jar" -d .\out \$javaDosyalari
+$javaDosyalari = Get-ChildItem -Recurse -Filter *.java | ForEach-Object { $_.FullName }
+javac -encoding UTF-8 -cp ".\lib\gson-2.11.0.jar" -d .\out $javaDosyalari
 java -cp ".\out;.\lib\gson-2.11.0.jar" app.Main
 ```
 
